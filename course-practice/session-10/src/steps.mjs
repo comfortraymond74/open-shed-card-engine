@@ -20,6 +20,7 @@ Then('the Coach status should be {string}', async function (expected) {
   assert.equal(await this.page.locator('#status').textContent(), expected);
 });
 Then('the recommended card should be {string}', async function (expected) {
+  assert.equal(await this.page.locator('#card').isVisible(), true, 'The recommended card must be visible to the learner.');
   assert.equal(await this.page.locator('#card').textContent(), expected);
 });
 Then('the rule citation should be {string}', async function (expected) {
